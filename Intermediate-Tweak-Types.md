@@ -12,7 +12,7 @@ enum HomeTab: CaseIterable {
 }
 ```
 
-And you want to change the order of these tabs, then you can create such tweak like:
+And you want to change the order of these tabs, then you can create a tweak like:
 
 ```swift
 @Tweak(name: "Home Tabs", defaultValue: HomeTab.allCases)
@@ -45,6 +45,27 @@ extension HomeTab: TweakSecondaryViewItemConvertible {
 }
 ```
 
+`TweakSecondaryViewItemConvertible` inherits from `Storable` and `Equatable` so also make your types conform to these protocols.
 
+Primitive types have already conformed to `TweakSecondaryViewItemConvertible`.
 
+## Selection
+
+Suppose you have a type that represents the l10n of your type:
+
+```swift
+enum L10N: CaseIterable {
+    case en
+    case zh
+    case ja
+}
+```
+
+And you want to switch the l10n, then you can create a tweak like:
+
+```swift
+@Tweak(name: "App L10N", defaultValue: L10n.en, options: L10N.allCases)
+static var currentL10N
+```
+Here the type of `currentL10N` is `L10n`. Before you can use `TweaKit` to select a l10n options, You need to make `L10N` conform to `Selectable`, which is simply a type alias of `TweakSecondaryViewItemConvertible` mentioned above.
 
