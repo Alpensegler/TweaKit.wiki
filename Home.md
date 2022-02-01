@@ -1,1 +1,2 @@
-🚧 Under Construction 🚧
+- [Intermediate Tweak Types](https://github.com/Cokile/TweaKit/wiki/Intermediate-Tweak-Types)
+- [What Types Can be Tweakable](https://github.com/Cokile/TweaKit/wiki/What-Types-Can-be-Tweakable)
