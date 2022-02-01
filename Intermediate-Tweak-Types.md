@@ -45,7 +45,7 @@ extension HomeTab: TweakSecondaryViewItemConvertible {
 }
 ```
 
-`TweakSecondaryViewItemConvertible` inherits from `Storable` and `Equatable` so also make your types conform to these protocols.
+`TweakSecondaryViewItemConvertible` inherits from `Storable` and `Equatable` so also make your types conform to these protocols. Please check [What Types Can be Tweakable](https://github.com/Cokile/TweaKit/wiki/What-Types-Can-be-Tweakable) for more information about `Storable`.
 
 Primitive types have already conformed to `TweakSecondaryViewItemConvertible`.
 
@@ -68,4 +68,6 @@ And you want to switch the l10n, then you can create a tweak like:
 static var currentL10N
 ```
 Here the type of `currentL10N` is `L10n`. Before you can use `TweaKit` to select a l10n options, You need to make `L10N` conform to `Selectable`, which is simply a type alias of `TweakSecondaryViewItemConvertible` mentioned above.
+
+That's it.
 
