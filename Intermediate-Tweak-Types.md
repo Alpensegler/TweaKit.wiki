@@ -1,8 +1,8 @@
-`TweaKit` has already made frequently used primitive types tweakable, such as `Bool`, `Int`, `Double`, `String` and so on. These types should cover most of the use cases. But `TweaKit` is beyond than that.
+`TweaKit` has already made frequently used primitive types tweakable, such as `Bool`, `Int`, `Double`, `String`, and so on. These types should cover most of the use cases. But `TweaKit` is beyond that.
 
 ## Reorder
 
-Suppose you have a type represents the order of the tabs of your app home page:
+Suppose you have a type that represents the order of the tabs of your app home page:
 
 ```swift
 enum HomeTab: CaseIterable {
@@ -12,7 +12,7 @@ enum HomeTab: CaseIterable {
 }
 ```
 
-And you want to change the order of these tabs, then you can create a tweak like:
+If you want to change the order of these tabs, then you can create a tweak like:
 
 ```swift
 @Tweak(name: "Home Tabs", defaultValue: HomeTab.allCases)
@@ -61,13 +61,13 @@ enum L10N: CaseIterable {
 }
 ```
 
-And you want to switch the l10n, then you can create a tweak like:
+If you want to switch the l10n, then you can create a tweak like:
 
 ```swift
 @Tweak(name: "App L10N", defaultValue: L10n.en, options: L10N.allCases)
 static var currentL10N
 ```
-Here the type of `currentL10N` is `L10n`. Before you can use `TweaKit` to select a l10n options, You need to make `L10N` conform to `Selectable`, which is simply a type alias of `TweakSecondaryViewItemConvertible` mentioned above.
+Here the type of `currentL10N` is `L10n`. Before you can use `TweaKit` to select a l10n option, You need to make `L10N` conform to `Selectable`, which is simply a type alias of `TweakSecondaryViewItemConvertible` mentioned above.
 
 That's it.
 
