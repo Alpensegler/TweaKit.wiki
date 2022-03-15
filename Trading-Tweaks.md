@@ -2,7 +2,7 @@ Tweaks can be Traded. Trade is the collective name for import and export.
 
 ## Tradable
 
-`TweaKit` uses JSON for trade under the hood. Since not every type can be encoded/decoded as a json value, only types that conform to `Tradable` can be traded.
+`TweaKit` uses JSON for trade under the hood. Since not every type can be encoded/decoded as a JSON value, only types that conform to `Tradable` can be traded.
 
 Here is the definition for `Tradable`:
 
@@ -22,7 +22,7 @@ enum TweakTradeValue {
 }
 ```
 
-Here is the example json from the demo app:
+Here is the example JSON from the demo app:
 
 ```jsonc
 {
@@ -72,7 +72,7 @@ Here is the example json from the demo app:
 }
 ```
 
-The reason why using a general name like `Tradable` rather than a specified name like `JSONConvertible` is that we may support other data-interchange format in the future.
+The reason why using a general name like `Tradable` rather than a specified name like `JSONConvertible` is that we may support other data-interchange formats in the future.
 
 ## Import
 
@@ -88,7 +88,7 @@ Tweaks.context.import(from: source) { error in
 }
 
 ```
-You can also create you source type by conforming to `TweakTradeSource` protocol.
+You can also create your source type by conforming to the `TweakTradeSource` protocol.
 
 Instead of import tweaks programmatically, you can also import tweaks in the tweak UI. You can feed the sources through `TweakContextDelegate`:
 
@@ -117,6 +117,6 @@ myTweak.addExportPreset("My Preset")
 ```
 
 To export tweaks, you need to provide a `TweakTradeDestination` to `TweaKit`. `TweaKit` has several builtin destination types: 
-1. `TweakTradePasteboardDestination` will set the general pasteboard's string value with the the json string.
-2. `TweakTradeConsoleDestination` will print the json string to console.
-3. `TweakTradeActivityDestination` will feed the json data to a `UIActivityViewController`.
+1. `TweakTradePasteboardDestination` will set the general pasteboard's string value with the JSON string.
+2. `TweakTradeConsoleDestination` will print the JSON string to console.
+3. `TweakTradeActivityDestination` will feed the JSON data to a `UIActivityViewController`.
